@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313315c'/%3E%3Cpath d='M5 22C8 16 12 13 16 13C20 13 24 16 27 22' stroke='%23ffffff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M4 22.5H28' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.3' fill='%2334d399'/%3E%3C/svg%3E">
+  <title>Covebridge Systems LLC — SMB Automation ROI &amp; Payback Calculator</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-muted: #eef2f6;
+      --border: #dde3ec;
+      --border-strong: #c5cfdd;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand: #13315c;
+      --brand-accent: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --positive: #0f766e;
+      --positive-bg: #ecfdf5;
+      --positive-border: #a7f3d0;
+      --negative: #b91c1c;
+      --negative-bg: #fef2f2;
+      --negative-border: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --chart-savings: #0f766e;
+      --chart-invest: #334155;
+      --chart-grid: #e2e8f0;
+      --chart-marker: #1d4ed8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #172033;
+      --surface-muted: #1e293b;
+      --border: #263248;
+      --border-strong: #374763;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand: #93c5fd;
+      --brand-accent: #3b82f6;
+      --brand-soft: #172554;
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.12);
+      --positive-border: rgba(52, 211, 153, 0.35);
+      --negative: #f87171;
+      --negative-bg: rgba(239, 68, 68, 0.12);
+      --negative-border: rgba(248, 113, 113, 0.35);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --chart-savings: #34d399;
+      --chart-invest: #94a3b8;
+      --chart-grid: #1e293b;
+      --chart-marker: #60a5fa;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 24px 28px 48px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #13315c;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .brand-mark {
+      background: #1e3a8a;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+      line-height: 1.25;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .theme-toggle:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle-label {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .theme-toggle-label {
+        display: inline;
+      }
+    }
+
+    /* Client Meta Bar */
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .meta-grid {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .field-inline {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-inline label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--brand-accent);
+      background: var(--surface);
+      outline: none;
+    }
+
+    /* Main Workspace Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .main-grid {
+        grid-template-columns: 420px minmax(0, 1fr);
+        gap: 22px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 20px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Industry Presets */
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      flex: 1 1 auto;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: #13315c;
+      border-color: #13315c;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(19, 49, 92, 0.22);
+    }
+
+    [data-theme="dark"] .pill-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* Input Controls */
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-group {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .control-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .control-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .control-hint {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .num-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .num-prefix,
+    .num-suffix {
+      position: absolute;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .num-prefix {
+      left: 10px;
+    }
+
+    .num-suffix {
+      right: 10px;
+    }
+
+    .num-input {
+      width: 112px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .num-input.has-prefix {
+      padding-left: 24px;
+    }
+
+    .num-input.has-suffix {
+      padding-right: 34px;
+    }
+
+    .num-input:focus {
+      border-color: var(--brand-accent);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .num-input::-webkit-outer-spin-button,
+    .num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Accessible 44px Range Slider */
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .range-input::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #13315c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.35);
+      margin-top: -10px;
+      transition: transform 0.12s ease;
+    }
+
+    [data-theme="dark"] .range-input::-webkit-slider-thumb {
+      background: #3b82f6;
+      border-color: #0f172a;
+    }
+
+    .range-input:active::-webkit-slider-thumb {
+      transform: scale(1.1);
+    }
+
+    .range-input::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #13315c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(15, 23, 42, 0.35);
+    }
+
+    .capture-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .capture-pill {
+      min-height: 44px;
+      padding: 6px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+
+    .capture-pill span {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .capture-pill.active {
+      background: var(--brand-soft);
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
+    /* Outputs Column */
+    .outputs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .kpi-card.primary-positive {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+    }
+
+    .kpi-card.primary-negative {
+      background: var(--negative-bg);
+      border-color: var(--negative-border);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-value {
+        font-size: 26px;
+      }
+    }
+
+    .kpi-card.primary-positive .kpi-value {
+      color: var(--positive);
+    }
+
+    .kpi-card.primary-negative .kpi-value {
+      color: var(--negative);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    /* Chart Card */
+    .chart-readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 580px) {
+      .chart-readout {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .readout-item {
+      min-width: 0;
+    }
+
+    .readout-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .readout-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .readout-val.pos {
+      color: var(--positive);
+    }
+
+    .readout-val.neg {
+      color: var(--negative);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chart-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 3-Scenario Sensitivity Strip */
+    .sensitivity-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 580px) {
+      .sensitivity-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .scenario-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .scenario-btn.active {
+      border-color: var(--brand-accent);
+      background: var(--brand-soft);
+      box-shadow: inset 0 0 0 1px var(--brand-accent);
+    }
+
+    .scenario-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .scenario-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .scenario-pct {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .scenario-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (min-width: 580px) {
+      .scenario-metrics {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    .scenario-row {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 580px) {
+      .scenario-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+    }
+
+    .scenario-k {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .scenario-v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .scenario-v.pos {
+      color: var(--positive);
+    }
+
+    .scenario-v.neg {
+      color: var(--negative);
+    }
+
+    /* Action Bar */
+    .actions-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .actions-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .action-btn {
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .action-btn:active {
+      transform: translateY(1px);
+    }
+
+    .action-primary {
+      background: #13315c;
+      border: 1px solid #13315c;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-primary:hover {
+      background: #0e2547;
+    }
+
+    [data-theme="dark"] .action-primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    [data-theme="dark"] .action-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .action-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .action-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .assumptions-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print-Only Summary Block (hidden on screen) */
+    .print-only {
+      display: none;
+    }
+
+    /* Print Stylesheet: Crisp 1-Page Executive Brief */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.45in 0.5in;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-subtle: #f8fafc;
+        --surface-muted: #f1f5f9;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+        --text: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --positive: #0f766e;
+        --positive-bg: #ecfdf5;
+        --positive-border: #a7f3d0;
+        --negative: #b91c1c;
+        --negative-bg: #fef2f2;
+        --negative-border: #fecaca;
+        --chart-savings: #0f766e;
+        --chart-invest: #334155;
+        --chart-grid: #e2e8f0;
+        --chart-marker: #1d4ed8;
+      }
+
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 11px;
+      }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .no-print,
+      .theme-toggle,
+      .meta-card,
+      .inputs-panel,
+      .actions-bar,
+      .chart-hint,
+      .toast {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .topbar {
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #13315c;
+      }
+
+      .print-meta-strip {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 12px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        font-size: 11px;
+      }
+
+      .print-inputs-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .print-input-cell {
+        padding: 7px 9px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #ffffff;
+      }
+
+      .print-input-cell .k {
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #475569;
+        margin-bottom: 2px;
+      }
+
+      .print-input-cell .v {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .main-grid {
+        display: block;
+      }
+
+      .outputs-stack {
+        gap: 12px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .kpi-card {
+        padding: 10px;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .kpi-value {
+        font-size: 18px;
+      }
+
+      .card {
+        padding: 12px 14px;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .chart-readout {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 6px 10px;
+        margin-bottom: 8px;
+      }
+
+      .sensitivity-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .scenario-btn {
+        padding: 9px 10px;
+      }
+
+      .scenario-metrics {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .scenario-row {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .print-footer {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9.5px;
+        color: #475569;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 16.5C5.2 12 8.2 9.5 12 9.5C15.8 9.5 18.8 12 21 16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M6.5 16.5V11.5M12 16.5V9.5M17.5 16.5V11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M2.5 17H21.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="5.5" r="1.7" fill="#34d399"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">Covebridge Systems LLC</h1>
+          <p class="brand-sub">SMB Automation ROI &amp; Payback Calculator</p>
+        </div>
+      </div>
+
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <span id="themeIcon" aria-hidden="true">&#9790;</span>
+        <span class="theme-toggle-label" id="themeLabel">Dark</span>
+      </button>
+    </header>
+
+    <!-- Print-Only Client & Inputs Summary -->
+    <section class="print-only" aria-label="Print summary header">
+      <div class="print-meta-strip">
+        <div><strong>Prepared For:</strong> <span id="printClientName">Prospective Client</span></div>
+        <div><strong>Profile:</strong> <span id="printPresetName">Steel / Fabrication</span></div>
+        <div><strong>Date:</strong> <span id="printDate"></span></div>
+      </div>
+      <div class="print-inputs-grid tabular" id="printInputsGrid"></div>
+    </section>
+
+    <!-- Client Meta Fields -->
+    <section class="meta-card no-print" aria-label="Client details">
+      <div class="meta-grid">
+        <div class="field-inline">
+          <label for="clientName">Client Name (Optional)</label>
+          <input type="text" id="clientName" class="text-input" placeholder="e.g., Harbor Steel &amp; Fab Co." autocomplete="off">
+        </div>
+        <div class="field-inline">
+          <label for="preparedDate">Prepared Date</label>
+          <input type="date" id="preparedDate" class="text-input tabular">
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-grid">
+      <!-- Left Column: Presets & Inputs -->
+      <section class="card inputs-panel no-print" aria-label="Model assumptions and inputs">
+        <div class="section-header">
+          <h2 class="section-title">Industry Benchmark Presets</h2>
+          <span class="section-tag" id="activePresetTag">Steel / Fabrication</span>
+        </div>
+
+        <div class="preset-grid" role="group" aria-label="Industry presets">
+          <button type="button" class="pill-btn active" data-preset="steel">Steel / Fabrication</button>
+          <button type="button" class="pill-btn" data-preset="hvac">Field Service / HVAC</button>
+          <button type="button" class="pill-btn" data-preset="wholesale">Wholesale / Distribution</button>
+          <button type="button" class="pill-btn" data-preset="proserv">Professional Services</button>
+          <button type="button" class="pill-btn" data-preset="custom">Custom</button>
+        </div>
+
+        <div class="input-stack">
+          <!-- Staff -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="staffNum">
+                Affected Staff Headcount
+                <span class="control-hint">Team members doing repetitive manual workflows</span>
+              </label>
+              <div class="num-wrap">
+                <input type="number" id="staffNum" class="num-input" min="1" max="500" step="1" value="8" inputmode="numeric">
+              </div>
+            </div>
+            <input type="range" id="staffRange" class="range-input" min="1" max="50" step="1" value="8" aria-label="Affected Staff Headcount slider">
+          </div>
+
+          <!-- Hourly Rate -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="rateNum">
+                Loaded Hourly Rate
+                <span class="control-hint">Wages + payroll taxes + benefits ($/hr)</span>
+              </label>
+              <div class="num-wrap">
+                <span class="num-prefix">$</span>
+                <input type="number" id="rateNum" class="num-input has-prefix" min="15" max="500" step="1" value="58" inputmode="numeric">
+              </div>
+            </div>
+            <input type="range" id="rateRange" class="range-input" min="25" max="150" step="1" value="58" aria-label="Loaded Hourly Rate slider">
+          </div>
+
+          <!-- Manual Hours / Week -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="hoursNum">
+                Manual Hours / Week / Person
+                <span class="control-hint">Data entry, quoting, dispatch, invoicing, reporting</span>
+              </label>
+              <div class="num-wrap">
+                <input type="number" id="hoursNum" class="num-input has-suffix" min="0.5" max="40" step="0.5" value="7" inputmode="decimal">
+                <span class="num-suffix">hr</span>
+              </div>
+            </div>
+            <input type="range" id="hoursRange" class="range-input" min="1" max="25" step="0.5" value="7" aria-label="Manual Hours per Week slider">
+          </div>
+
+          <!-- Monthly Error / Rework / Delay Cost -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="errorNum">
+                Monthly Error / Rework / Delay Cost
+                <span class="control-hint">Scrap, billing errors, missed SLAs, expediting</span>
+              </label>
+              <div class="num-wrap">
+                <span class="num-prefix">$</span>
+                <input type="number" id="errorNum" class="num-input has-prefix" min="0" max="100000" step="100" value="2400" inputmode="numeric">
+              </div>
+            </div>
+            <input type="range" id="errorRange" class="range-input" min="0" max="15000" step="100" value="2400" aria-label="Monthly Error and Rework Cost slider">
+          </div>
+
+          <!-- Expected Time-Savings Capture % -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="captureNum">
+                Expected Time-Savings Capture
+                <span class="control-hint">Realistic share of manual effort &amp; errors automated</span>
+              </label>
+              <div class="num-wrap">
+                <input type="number" id="captureNum" class="num-input has-suffix" min="5" max="95" step="1" value="55" inputmode="numeric">
+                <span class="num-suffix">%</span>
+              </div>
+            </div>
+            <input type="range" id="captureRange" class="range-input" min="10" max="90" step="5" value="55" aria-label="Expected Time-Savings Capture slider">
+            <div class="capture-pills" role="group" aria-label="Capture rate presets">
+              <button type="button" class="capture-pill" data-capture="35">Conservative<span>35%</span></button>
+              <button type="button" class="capture-pill active" data-capture="55">Realistic<span>55%</span></button>
+              <button type="button" class="capture-pill" data-capture="75">High-Impact<span>75%</span></button>
+            </div>
+          </div>
+
+          <!-- Implementation Fee -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="implNum">
+                One-Time Implementation Fee
+                <span class="control-hint">Discovery, workflow build, integrations &amp; training</span>
+              </label>
+              <div class="num-wrap">
+                <span class="num-prefix">$</span>
+                <input type="number" id="implNum" class="num-input has-prefix" min="0" max="250000" step="500" value="18500" inputmode="numeric">
+              </div>
+            </div>
+            <input type="range" id="implRange" class="range-input" min="0" max="75000" step="500" value="18500" aria-label="One-Time Implementation Fee slider">
+          </div>
+
+          <!-- Monthly Retainer -->
+          <div class="control-group">
+            <div class="control-top">
+              <label class="control-label" for="retainerNum">
+                Monthly Platform / Retainer Cost
+                <span class="control-hint">Hosting, licensing, monitoring &amp; ongoing support</span>
+              </label>
+              <div class="num-wrap">
+                <span class="num-prefix">$</span>
+                <input type="number" id="retainerNum" class="num-input has-prefix" min="0" max="50000" step="50" value="950" inputmode="numeric">
+              </div>
+            </div>
+            <input type="range" id="retainerRange" class="range-input" min="0" max="5000" step="50" value="950" aria-label="Monthly Platform and Retainer Cost slider">
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Outputs, Chart, Sensitivity & Actions -->
+      <div class="outputs-stack">
+        <!-- 4 Headline KPI Cards -->
+        <section class="kpi-grid" aria-label="Headline ROI metrics">
+          <div class="kpi-card primary-positive" id="kpiNetCard">
+            <div class="kpi-label">Year-1 Net Savings</div>
+            <div class="kpi-value tabular" id="kpiNetSavings">$0</div>
+            <div class="kpi-sub tabular" id="kpiNetSub">Gross $0 &minus; Cost $0</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Payback Period</div>
+            <div class="kpi-value tabular" id="kpiPayback">0.0 mos</div>
+            <div class="kpi-sub tabular" id="kpiPaybackSub">~0 weeks to break even</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">12-Month ROI</div>
+            <div class="kpi-value tabular" id="kpiRoi">0%</div>
+            <div class="kpi-sub tabular" id="kpiRoiSub">Yr-2+ run-rate: $0/yr</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Hours Reclaimed / Yr</div>
+            <div class="kpi-value tabular" id="kpiHours">0 hrs</div>
+            <div class="kpi-sub tabular" id="kpiHoursSub">~0.0 FTE capacity freed</div>
+          </div>
+        </section>
+
+        <!-- Interactive 12-Month Cash-Flow & Break-Even Chart -->
+        <section class="card" aria-label="12-month cumulative cash-flow chart">
+          <div class="section-header">
+            <h2 class="section-title">12-Month Cumulative Cash-Flow &amp; Break-Even</h2>
+            <span class="section-tag tabular" id="breakevenBadge">Break-even: Mo 2.4</span>
+          </div>
+
+          <div class="chart-readout tabular" aria-live="polite">
+            <div class="readout-item">
+              <div class="readout-label">Selected Month</div>
+              <div class="readout-val" id="roMonth">Month 12</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Cum. Savings</div>
+              <div class="readout-val pos" id="roSavings">$0</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Cum. Investment</div>
+              <div class="readout-val" id="roInvest">$0</div>
+            </div>
+            <div class="readout-item">
+              <div class="readout-label">Net Cash Position</div>
+              <div class="readout-val pos" id="roNet">$0</div>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-dot" style="background: var(--chart-savings);"></span>
+              Cumulative Savings
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot" style="background: var(--chart-invest);"></span>
+              Cumulative Investment
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot" style="background: var(--chart-marker);"></span>
+              Break-Even Point
+            </span>
+          </div>
+
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="cashflowSvg" class="chart-svg" viewBox="0 0 640 270" role="img" aria-label="12-month cumulative savings versus cumulative investment line chart"></svg>
+          </div>
+
+          <div class="chart-hint no-print">
+            <span>Tap or hover across months 0&ndash;12 to inspect cash position.</span>
+            <span class="tabular" id="monthlyNetRate">Monthly net benefit: $0/mo</span>
+          </div>
+        </section>
+
+        <!-- 3-Scenario Sensitivity Strip -->
+        <section class="card" aria-label="3-scenario sensitivity analysis">
+          <div class="section-header">
+            <h2 class="section-title">3-Scenario Sensitivity Analysis</h2>
+            <span class="section-tag">Downside Protection</span>
+          </div>
+
+          <div class="sensitivity-grid" id="sensitivityGrid">
+            <button type="button" class="scenario-btn" data-scenario="35">
+              <div class="scenario-head">
+                <span class="scenario-name">Conservative</span>
+                <span class="scenario-pct tabular">35%</span>
+              </div>
+              <div class="scenario-metrics tabular">
+                <div class="scenario-row"><span class="scenario-k">Yr-1 Net</span><span class="scenario-v" id="sc35Net">$0</span></div>
+                <div class="scenario-row"><span class="scenario-k">Payback</span><span class="scenario-v" id="sc35Pay">0.0 mo</span></div>
+                <div class="scenario-row"><span class="scenario-k">12-Mo ROI</span><span class="scenario-v" id="sc35Roi">0%</span></div>
+              </div>
+            </button>
+
+            <button type="button" class="scenario-btn active" data-scenario="55">
+              <div class="scenario-head">
+                <span class="scenario-name">Expected</span>
+                <span class="scenario-pct tabular">55%</span>
+              </div>
+              <div class="scenario-metrics tabular">
+                <div class="scenario-row"><span class="scenario-k">Yr-1 Net</span><span class="scenario-v" id="sc55Net">$0</span></div>
+                <div class="scenario-row"><span class="scenario-k">Payback</span><span class="scenario-v" id="sc55Pay">0.0 mo</span></div>
+                <div class="scenario-row"><span class="scenario-k">12-Mo ROI</span><span class="scenario-v" id="sc55Roi">0%</span></div>
+              </div>
+            </button>
+
+            <button type="button" class="scenario-btn" data-scenario="75">
+              <div class="scenario-head">
+                <span class="scenario-name">Aggressive</span>
+                <span class="scenario-pct tabular">75%</span>
+              </div>
+              <div class="scenario-metrics tabular">
+                <div class="scenario-row"><span class="scenario-k">Yr-1 Net</span><span class="scenario-v" id="sc75Net">$0</span></div>
+                <div class="scenario-row"><span class="scenario-k">Payback</span><span class="scenario-v" id="sc75Pay">0.0 mo</span></div>
+                <div class="scenario-row"><span class="scenario-k">12-Mo ROI</span><span class="scenario-v" id="sc75Roi">0%</span></div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Client-Ready Export Actions -->
+        <section class="actions-bar no-print" aria-label="Export actions">
+          <button type="button" id="copySummaryBtn" class="action-btn action-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Copy Plain-Text Summary
+          </button>
+          <button type="button" id="printPdfBtn" class="action-btn action-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9V4H18V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 18H4C2.9 18 2 17.1 2 16V11C2 9.9 2.9 9 4 9H20C21.1 9 22 9.9 22 11V16C22 17.1 21.1 18 20 18H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="6" y="14" width="12" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            Print / Save 1-Page PDF
+          </button>
+        </section>
+
+        <p class="assumptions-note">
+          <strong>Methodology:</strong> Annual gross savings equal reclaimed labor hours (Staff &times; Manual Hrs/Wk &times; 52 &times; Capture %) valued at the loaded hourly rate, plus avoidable error/rework/delay costs (Monthly Cost &times; 12 &times; Capture %). Year-1 investment includes the one-time implementation fee plus 12 months of platform/retainer fees. Directional advisory estimate prepared by Covebridge Systems LLC.
+        </p>
+
+        <footer class="print-only print-footer">
+          <span>Covebridge Systems LLC &bull; SMB Automation Advisory</span>
+          <span>Confidential Client Estimate &bull; Generated Live</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PRESETS = {
+        steel: {
+          label: 'Steel / Fabrication',
+          staff: 8,
+          rate: 58,
+          hours: 7,
+          errorCost: 2400,
+          capture: 55,
+          implFee: 18500,
+          retainer: 950
+        },
+        hvac: {
+          label: 'Field Service / HVAC',
+          staff: 12,
+          rate: 52,
+          hours: 6,
+          errorCost: 1800,
+          capture: 55,
+          implFee: 15000,
+          retainer: 850
+        },
+        wholesale: {
+          label: 'Wholesale / Distribution',
+          staff: 10,
+          rate: 48,
+          hours: 8,
+          errorCost: 2200,
+          capture: 55,
+          implFee: 16500,
+          retainer: 900
+        },
+        proserv: {
+          label: 'Professional Services',
+          staff: 6,
+          rate: 95,
+          hours: 5,
+          errorCost: 1200,
+          capture: 55,
+          implFee: 14000,
+          retainer: 750
+        }
+      };
+
+      const state = {
+        preset: 'steel',
+        staff: 8,
+        rate: 58,
+        hours: 7,
+        errorCost: 2400,
+        capture: 55,
+        implFee: 18500,
+        retainer: 950,
+        selectedMonth: 12
+      };
+
+      // DOM elements
+      const el = {
+        themeToggle: document.getElementById('themeToggle'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+        clientName: document.getElementById('clientName'),
+        preparedDate: document.getElementById('preparedDate'),
+        activePresetTag: document.getElementById('activePresetTag'),
+        presetBtns: Array.from(document.querySelectorAll('[data-preset]')),
+        capturePills: Array.from(document.querySelectorAll('[data-capture]')),
+        scenarioBtns: Array.from(document.querySelectorAll('[data-scenario]')),
+
+        staffNum: document.getElementById('staffNum'),
+        staffRange: document.getElementById('staffRange'),
+        rateNum: document.getElementById('rateNum'),
+        rateRange: document.getElementById('rateRange'),
+        hoursNum: document.getElementById('hoursNum'),
+        hoursRange: document.getElementById('hoursRange'),
+        errorNum: document.getElementById('errorNum'),
+        errorRange: document.getElementById('errorRange'),
+        captureNum: document.getElementById('captureNum'),
+        captureRange: document.getElementById('captureRange'),
+        implNum: document.getElementById('implNum'),
+        implRange: document.getElementById('implRange'),
+        retainerNum: document.getElementById('retainerNum'),
+        retainerRange: document.getElementById('retainerRange'),
+
+        kpiNetCard: document.getElementById('kpiNetCard'),
+        kpiNetSavings: document.getElementById('kpiNetSavings'),
+        kpiNetSub: document.getElementById('kpiNetSub'),
+        kpiPayback: document.getElementById('kpiPayback'),
+        kpiPaybackSub: document.getElementById('kpiPaybackSub'),
+        kpiRoi: document.getElementById('kpiRoi'),
+        kpiRoiSub: document.getElementById('kpiRoiSub'),
+        kpiHours: document.getElementById('kpiHours'),
+        kpiHoursSub: document.getElementById('kpiHoursSub'),
+
+        breakevenBadge: document.getElementById('breakevenBadge'),
+        roMonth: document.getElementById('roMonth'),
+        roSavings: document.getElementById('roSavings'),
+        roInvest: document.getElementById('roInvest'),
+        roNet: document.getElementById('roNet'),
+        cashflowSvg: document.getElementById('cashflowSvg'),
+        monthlyNetRate: document.getElementById('monthlyNetRate'),
+
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        printPdfBtn: document.getElementById('printPdfBtn'),
+        toast: document.getElementById('toast'),
+
+        printClientName: document.getElementById('printClientName'),
+        printPresetName: document.getElementById('printPresetName'),
+        printDate: document.getElementById('printDate'),
+        printInputsGrid: document.getElementById('printInputsGrid')
+      };
+
+      // Formatters
+      const fmtCurrency = (val, showSign) => {
+        const rounded = Math.round(val);
+        const abs = Math.abs(rounded).toLocaleString('en-US');
+        if (rounded < 0) return `-$${abs}`;
+        if (showSign && rounded > 0) return `+$${abs}`;
+        return `$${abs}`;
+      };
+
+      const fmtCompactCurrency = (val) => {
+        const abs = Math.abs(val);
+        const sign = val < 0 ? '-' : '';
+        if (abs >= 1000000) return `${sign}$${(abs / 1000000).toFixed(1)}M`;
+        if (abs >= 10000) return `${sign}$${Math.round(abs / 1000)}k`;
+        if (abs >= 1000) return `${sign}$${(abs / 1000).toFixed(1)}k`;
+        return `${sign}$${Math.round(abs)}`;
+      };
+
+      const fmtInt = (val) => Math.round(val).toLocaleString('en-US');
+
+      const fmtPct = (val) => {
+        if (!isFinite(val)) return 'N/A';
+        return `${Math.round(val).toLocaleString('en-US')}%`;
+      };
+
+      function formatPayback(months) {
+        if (months === 0) return { main: 'Immediate', sub: 'No upfront implementation fee', short: 'Immediate' };
+        if (!isFinite(months) || months < 0) return { main: 'No payback', sub: 'Monthly savings below retainer', short: 'N/A' };
+        if (months > 36) return { main: '> 36 mos', sub: 'Over 3 years to break even', short: '>36 mo' };
+        const weeks = Math.max(1, Math.round(months * 4.333));
+        const main = `${months.toFixed(1)} mos`;
+        const sub = months <= 12 ? `~${weeks} weeks to break even` : `~${(months / 12).toFixed(1)} years to break even`;
+        return { main, sub, short: `${months.toFixed(1)} mo` };
+      }
+
+      // Core Financial Model
+      function computeMetrics(capturePctOverride) {
+        const capture = (capturePctOverride !== undefined ? capturePctOverride : state.capture) / 100;
+        const annualBaselineHours = state.staff * state.hours * 52;
+        const hoursReclaimed = annualBaselineHours * capture;
+        const annualLaborSavings = hoursReclaimed * state.rate;
+        const annualErrorSavings = state.errorCost * 12 * capture;
+        const annualGrossSavings = annualLaborSavings + annualErrorSavings;
+        const monthlyGrossSavings = annualGrossSavings / 12;
+
+        const year1Investment = state.implFee + (state.retainer * 12);
+        const year1NetSavings = annualGrossSavings - year1Investment;
+        const year2NetRunRate = annualGrossSavings - (state.retainer * 12);
+
+        let roi12 = 0;
+        if (year1Investment > 0) {
+          roi12 = (year1NetSavings / year1Investment) * 100;
+        } else if (annualGrossSavings > 0) {
+          roi12 = Infinity;
+        }
+
+        const monthlyNetBenefit = monthlyGrossSavings - state.retainer;
+        let paybackMonths;
+        if (state.implFee <= 0) {
+          paybackMonths = monthlyNetBenefit > 0 ? 0 : Infinity;
+        } else if (monthlyNetBenefit <= 0) {
+          paybackMonths = Infinity;
+        } else {
+          paybackMonths = state.implFee / monthlyNetBenefit;
+        }
+
+        const series = [];
+        for (let m = 0; m <= 12; m++) {
+          const cumSavings = monthlyGrossSavings * m;
+          const cumInvest = state.implFee + state.retainer * m;
+          const cumNet = cumSavings - cumInvest;
+          series.push({ month: m, cumSavings, cumInvest, cumNet });
+        }
+
+        return {
+          capturePct: Math.round(capture * 100),
+          hoursReclaimed,
+          fteEquiv: hoursReclaimed / 2080,
+          annualLaborSavings,
+          annualErrorSavings,
+          annualGrossSavings,
+          monthlyGrossSavings,
+          year1Investment,
+          year1NetSavings,
+          year2NetRunRate,
+          roi12,
+          monthlyNetBenefit,
+          paybackMonths,
+          series
+        };
+      }
+
+      // Sync Inputs <-> State
+      const controls = [
+        { key: 'staff', num: el.staffNum, range: el.staffRange, min: 1, max: 500, rMin: 1, rMax: 50 },
+        { key: 'rate', num: el.rateNum, range: el.rateRange, min: 1, max: 1000, rMin: 25, rMax: 150 },
+        { key: 'hours', num: el.hoursNum, range: el.hoursRange, min: 0, max: 60, rMin: 1, rMax: 25 },
+        { key: 'errorCost', num: el.errorNum, range: el.errorRange, min: 0, max: 250000, rMin: 0, rMax: 15000 },
+        { key: 'capture', num: el.captureNum, range: el.captureRange, min: 5, max: 95, rMin: 10, rMax: 90 },
+        { key: 'implFee', num: el.implNum, range: el.implRange, min: 0, max: 500000, rMin: 0, rMax: 75000 },
+        { key: 'retainer', num: el.retainerNum, range: el.retainerRange, min: 0, max: 100000, rMin: 0, rMax: 5000 }
+      ];
+
+      function syncInputsFromState() {
+        controls.forEach((c) => {
+          c.num.value = state[c.key];
+          c.range.value = Math.min(c.rMax, Math.max(c.rMin, state[c.key]));
+        });
+        updatePresetUI();
+        updateCapturePillsUI();
+      }
+
+      function updatePresetUI() {
+        el.presetBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.preset === state.preset);
+        });
+        const label = PRESETS[state.preset] ? PRESETS[state.preset].label : 'Custom';
+        el.activePresetTag.textContent = label;
+        el.printPresetName.textContent = label;
+      }
+
+      function updateCapturePillsUI() {
+        el.capturePills.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.capture) === Math.round(state.capture));
+        });
+        el.scenarioBtns.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.scenario) === Math.round(state.capture));
+        });
+      }
+
+      function applyPreset(presetKey) {
+        state.preset = presetKey;
+        if (PRESETS[presetKey]) {
+          const p = PRESETS[presetKey];
+          state.staff = p.staff;
+          state.rate = p.rate;
+          state.hours = p.hours;
+          state.errorCost = p.errorCost;
+          state.capture = p.capture;
+          state.implFee = p.implFee;
+          state.retainer = p.retainer;
+        }
+        syncInputsFromState();
+        render();
+      }
+
+      // Render Chart (Responsive SVG)
+      let currentMetrics = null;
+      const CHART = { w: 640, h: 270, padL: 62, padR: 22, padT: 24, padB: 34 };
+
+      function renderChart(metrics) {
+        const svg = el.cashflowSvg;
+        const { w, h, padL, padR, padT, padB } = CHART;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const maxVal = Math.max(
+          1000,
+          ...metrics.series.map((d) => Math.max(d.cumSavings, d.cumInvest))
+        );
+        // Nice upper bound
+        const mag = Math.pow(10, Math.floor(Math.log10(maxVal)));
+        const niceMax = Math.ceil((maxVal * 1.12) / (mag / 2)) * (mag / 2);
+
+        const xForMonth = (m) => padL + (m / 12) * plotW;
+        const yForVal = (v) => padT + plotH - (v / niceMax) * plotH;
+
+        const gridTicks = 4;
+        let parts = [];
+
+        parts.push(`
+          <defs>
+            <linearGradient id="savingsFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--chart-savings)" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="var(--chart-savings)" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+        `);
+
+        // Horizontal Grid + Y labels
+        for (let i = 0; i <= gridTicks; i++) {
+          const val = (niceMax / gridTicks) * i;
+          const y = yForVal(val);
+          parts.push(`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1"/>`);
+          parts.push(`<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-family="var(--font-sans)" class="tabular">${fmtCompactCurrency(val)}</text>`);
+        }
+
+        // X Axis Month Labels (0, 2, 4, 6, 8, 10, 12)
+        for (let m = 0; m <= 12; m += 2) {
+          const x = xForMonth(m);
+          parts.push(`<text x="${x.toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="var(--font-sans)" class="tabular">M${m}</text>`);
+        }
+
+        // Area under savings
+        const savingsPoints = metrics.series.map((d) => `${xForMonth(d.month).toFixed(1)},${yForVal(d.cumSavings).toFixed(1)}`);
+        const areaPath = `M ${xForMonth(0).toFixed(1)},${yForVal(0).toFixed(1)} L ${savingsPoints.join(' L ')} L ${xForMonth(12).toFixed(1)},${yForVal(0).toFixed(1)} Z`;
+        parts.push(`<path d="${areaPath}" fill="url(#savingsFill)"/>`);
+
+        // Investment Line
+        const investPath = metrics.series.map((d, idx) => `${idx === 0 ? 'M' : 'L'} ${xForMonth(d.month).toFixed(1)},${yForVal(d.cumInvest).toFixed(1)}`).join(' ');
+        parts.push(`<path d="${investPath}" fill="none" stroke="var(--chart-invest)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>`);
+
+        // Savings Line
+        const savingsPath = metrics.series.map((d, idx) => `${idx === 0 ? 'M' : 'L'} ${xForMonth(d.month).toFixed(1)},${yForVal(d.cumSavings).toFixed(1)}`).join(' ');
+        parts.push(`<path d="${savingsPath}" fill="none" stroke="var(--chart-savings)" stroke-width="3" stroke-linecap="round"/>`);
+
+        // Selected Month Vertical Highlight
+        const sel = metrics.series[state.selectedMonth] || metrics.series[12];
+        const selX = xForMonth(sel.month);
+        parts.push(`<line x1="${selX.toFixed(1)}" y1="${padT}" x2="${selX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1.5"/>`);
+        parts.push(`<circle cx="${selX.toFixed(1)}" cy="${yForVal(sel.cumInvest).toFixed(1)}" r="4.5" fill="var(--chart-invest)" stroke="var(--surface)" stroke-width="2"/>`);
+        parts.push(`<circle cx="${selX.toFixed(1)}" cy="${yForVal(sel.cumSavings).toFixed(1)}" r="5.5" fill="var(--chart-savings)" stroke="var(--surface)" stroke-width="2"/>`);
+
+        // Break-Even Marker if within 0..12 months
+        if (isFinite(metrics.paybackMonths) && metrics.paybackMonths >= 0 && metrics.paybackMonths <= 12) {
+          const bx = xForMonth(metrics.paybackMonths);
+          const bVal = state.implFee + state.retainer * metrics.paybackMonths;
+          const by = yForVal(bVal);
+
+          parts.push(`<line x1="${bx.toFixed(1)}" y1="${padT}" x2="${bx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--chart-marker)" stroke-width="1.5" stroke-dasharray="3 3"/>`);
+          parts.push(`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8" fill="var(--chart-marker)" opacity="0.22"/>`);
+          parts.push(`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.5" fill="var(--chart-marker)" stroke="var(--surface)" stroke-width="2"/>`);
+
+          const labelText = `Break-even: Mo ${metrics.paybackMonths.toFixed(1)}`;
+          const pillW = 114;
+          const pillX = Math.min(Math.max(bx - pillW / 2, padL + 4), w - padR - pillW - 4);
+          const pillY = Math.max(4, Math.min(by - 30, padT + 4));
+          parts.push(`
+            <g>
+              <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="20" rx="10" fill="var(--chart-marker)"/>
+              <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="var(--font-sans)" class="tabular">${labelText}</text>
+            </g>
+          `);
+        }
+
+        // Invisible hit overlay for smooth hover/tap across all months
+        parts.push(`<rect id="chartHitArea" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor: crosshair;"/>`);
+
+        svg.innerHTML = parts.join('');
+      }
+
+      function updateReadout(metrics) {
+        const pt = metrics.series[state.selectedMonth] || metrics.series[12];
+        el.roMonth.textContent = pt.month === 0 ? 'Month 0 (Start)' : `Month ${pt.month}`;
+        el.roSavings.textContent = fmtCurrency(pt.cumSavings);
+        el.roInvest.textContent = fmtCurrency(pt.cumInvest);
+        el.roNet.textContent = fmtCurrency(pt.cumNet, true);
+        el.roNet.className = `readout-val ${pt.cumNet >= 0 ? 'pos' : 'neg'}`;
+      }
+
+      function renderSensitivity() {
+        [35, 55, 75].forEach((pct) => {
+          const m = computeMetrics(pct);
+          const pb = formatPayback(m.paybackMonths);
+          const netEl = document.getElementById(`sc${pct}Net`);
+          const payEl = document.getElementById(`sc${pct}Pay`);
+          const roiEl = document.getElementById(`sc${pct}Roi`);
+
+          netEl.textContent = fmtCurrency(m.year1NetSavings, true);
+          netEl.className = `scenario-v ${m.year1NetSavings >= 0 ? 'pos' : 'neg'}`;
+          payEl.textContent = pb.short;
+          roiEl.textContent = fmtPct(m.roi12);
+          roiEl.className = `scenario-v ${m.roi12 >= 0 ? 'pos' : 'neg'}`;
+        });
+      }
+
+      function renderPrintSummary() {
+        const client = el.clientName.value.trim() || 'Prospective Client';
+        el.printClientName.textContent = client;
+        const dVal = el.preparedDate.value;
+        el.printDate.textContent = dVal ? formatDisplayDate(dVal) : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+        const items = [
+          { k: 'Affected Staff', v: `${state.staff} staff` },
+          { k: 'Loaded Hourly Rate', v: `$${state.rate}/hr` },
+          { k: 'Manual Hrs / Wk / Person', v: `${state.hours} hrs` },
+          { k: 'Monthly Error / Rework', v: fmtCurrency(state.errorCost) },
+          { k: 'Savings Capture Rate', v: `${state.capture}%` },
+          { k: 'Implementation Fee', v: fmtCurrency(state.implFee) },
+          { k: 'Monthly Retainer', v: `${fmtCurrency(state.retainer)}/mo` },
+          { k: 'Year-1 Total Cost', v: fmtCurrency(state.implFee + state.retainer * 12) }
+        ];
+
+        el.printInputsGrid.innerHTML = items.map((it) => `
+          <div class="print-input-cell">
+            <div class="k">${it.k}</div>
+            <div class="v">${it.v}</div>
+          </div>
+        `).join('');
+      }
+
+      function formatDisplayDate(isoDate) {
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+
+      function render() {
+        const metrics = computeMetrics();
+        currentMetrics = metrics;
+
+        // KPI 1: Year-1 Net Savings
+        el.kpiNetSavings.textContent = fmtCurrency(metrics.year1NetSavings, true);
+        el.kpiNetSub.textContent = `Gross ${fmtCurrency(metrics.annualGrossSavings)} \u2212 Cost ${fmtCurrency(metrics.year1Investment)}`;
+        el.kpiNetCard.className = `kpi-card ${metrics.year1NetSavings >= 0 ? 'primary-positive' : 'primary-negative'}`;
+
+        // KPI 2: Payback Period
+        const pb = formatPayback(metrics.paybackMonths);
+        el.kpiPayback.textContent = pb.main;
+        el.kpiPaybackSub.textContent = pb.sub;
+
+        // KPI 3: 12-Month ROI
+        el.kpiRoi.textContent = fmtPct(metrics.roi12);
+        el.kpiRoiSub.textContent = `Yr-2+ run-rate: ${fmtCurrency(metrics.year2NetRunRate, true)}/yr`;
+
+        // KPI 4: Hours Reclaimed
+        el.kpiHours.textContent = `${fmtInt(metrics.hoursReclaimed)} hrs`;
+        el.kpiHoursSub.textContent = `~${metrics.fteEquiv.toFixed(1)} FTE capacity freed`;
+
+        // Break-even badge & monthly rate
+        if (isFinite(metrics.paybackMonths) && metrics.paybackMonths <= 12) {
+          el.breakevenBadge.textContent = metrics.paybackMonths === 0 ? 'Break-even: Immediate' : `Break-even: Mo ${metrics.paybackMonths.toFixed(1)}`;
+        } else if (isFinite(metrics.paybackMonths)) {
+          el.breakevenBadge.textContent = `Break-even: ${pb.short}`;
+        } else {
+          el.breakevenBadge.textContent = 'No payback in model';
+        }
+
+        el.monthlyNetRate.textContent = `Monthly net benefit: ${fmtCurrency(metrics.monthlyNetBenefit, true)}/mo`;
+
+        updateReadout(metrics);
+        renderChart(metrics);
+        renderSensitivity();
+        renderPrintSummary();
+      }
+
+      // Interactive Chart Scrubbing (Mouse + Touch)
+      function handleChartPointer(clientX) {
+        if (!currentMetrics) return;
+        const rect = el.cashflowSvg.getBoundingClientRect();
+        if (!rect.width) return;
+        const svgX = ((clientX - rect.left) / rect.width) * CHART.w;
+        const plotW = CHART.w - CHART.padL - CHART.padR;
+        const ratio = Math.min(1, Math.max(0, (svgX - CHART.padL) / plotW));
+        const month = Math.round(ratio * 12);
+        if (month !== state.selectedMonth) {
+          state.selectedMonth = month;
+          updateReadout(currentMetrics);
+          renderChart(currentMetrics);
+        }
+      }
+
+      el.cashflowSvg.addEventListener('pointerdown', (e) => {
+        handleChartPointer(e.clientX);
+      });
+      el.cashflowSvg.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' || e.buttons > 0) {
+          handleChartPointer(e.clientX);
+        }
+      });
+
+      // Bind Controls
+      controls.forEach((c) => {
+        c.range.addEventListener('input', () => {
+          state[c.key] = Number(c.range.value);
+          c.num.value = state[c.key];
+          state.preset = 'custom';
+          updatePresetUI();
+          if (c.key === 'capture') updateCapturePillsUI();
+          render();
+        });
+
+        c.num.addEventListener('input', () => {
+          const raw = parseFloat(c.num.value);
+          if (isNaN(raw)) return;
+          const clamped = Math.min(c.max, Math.max(c.min, raw));
+          state[c.key] = clamped;
+          c.range.value = Math.min(c.rMax, Math.max(c.rMin, clamped));
+          state.preset = 'custom';
+          updatePresetUI();
+          if (c.key === 'capture') updateCapturePillsUI();
+          render();
+        });
+
+        c.num.addEventListener('blur', () => {
+          const raw = parseFloat(c.num.value);
+          if (isNaN(raw)) {
+            c.num.value = state[c.key];
+          } else {
+            const clamped = Math.min(c.max, Math.max(c.min, raw));
+            state[c.key] = clamped;
+            c.num.value = clamped;
+            c.range.value = Math.min(c.rMax, Math.max(c.rMin, clamped));
+            render();
+          }
+        });
+      });
+
+      // Preset Buttons
+      el.presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPreset(btn.dataset.preset);
+        });
+      });
+
+      // Capture Quick-Select Pills
+      el.capturePills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.capture = Number(btn.dataset.capture);
+          el.captureNum.value = state.capture;
+          el.captureRange.value = state.capture;
+          updateCapturePillsUI();
+          render();
+        });
+      });
+
+      // Sensitivity Cards also selectable
+      el.scenarioBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.capture = Number(btn.dataset.scenario);
+          el.captureNum.value = state.capture;
+          el.captureRange.value = state.capture;
+          updateCapturePillsUI();
+          render();
+        });
+      });
+
+      // Client Meta Listeners
+      el.clientName.addEventListener('input', renderPrintSummary);
+      el.preparedDate.addEventListener('change', renderPrintSummary);
+
+      // Copy Plain-Text Summary
+      function buildPlainTextSummary() {
+        const m = computeMetrics();
+        const pb = formatPayback(m.paybackMonths);
+        const s35 = computeMetrics(35);
+        const s55 = computeMetrics(55);
+        const s75 = computeMetrics(75);
+        const client = el.clientName.value.trim();
+        const dateStr = el.preparedDate.value ? formatDisplayDate(el.preparedDate.value) : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        const profile = PRESETS[state.preset] ? PRESETS[state.preset].label : 'Custom';
+
+        const lines = [
+          'COVEBRIDGE SYSTEMS LLC — AUTOMATION ROI SUMMARY',
+          client ? `Prepared for: ${client}` : null,
+          `Date: ${dateStr} | Profile: ${profile}`,
+          '',
+          'KEY ASSUMPTIONS',
+          `• Affected Staff: ${state.staff} people @ $${state.rate}/hr loaded`,
+          `• Repetitive Manual Work: ${state.hours} hrs/wk per person`,
+          `• Monthly Error / Rework / Delay Cost: ${fmtCurrency(state.errorCost)}/mo`,
+          `• Expected Savings Capture: ${state.capture}%`,
+          `• Investment: ${fmtCurrency(state.implFee)} implementation + ${fmtCurrency(state.retainer)}/mo retainer (${fmtCurrency(m.year1Investment)} Year-1 total)`,
+          '',
+          'PROJECTED YEAR-1 IMPACT',
+          `• Year-1 Net Savings: ${fmtCurrency(m.year1NetSavings, true)} (Gross: ${fmtCurrency(m.annualGrossSavings)})`,
+          `• Payback Period: ${pb.main} (${pb.sub})`,
+          `• 12-Month ROI: ${fmtPct(m.roi12)}`,
+          `• Hours Reclaimed / Year: ${fmtInt(m.hoursReclaimed)} hrs (~${m.fteEquiv.toFixed(1)} FTE capacity)`,
+          `• Year-2+ Ongoing Net Run-Rate: ${fmtCurrency(m.year2NetRunRate, true)}/yr`,
+          '',
+          '3-SCENARIO SENSITIVITY (YEAR-1 NET | PAYBACK | ROI)',
+          `• Conservative (35%): ${fmtCurrency(s35.year1NetSavings, true)} | ${formatPayback(s35.paybackMonths).short} | ${fmtPct(s35.roi12)}`,
+          `• Expected (55%):     ${fmtCurrency(s55.year1NetSavings, true)} | ${formatPayback(s55.paybackMonths).short} | ${fmtPct(s55.roi12)}`,
+          `• Aggressive (75%):   ${fmtCurrency(s75.year1NetSavings, true)} | ${formatPayback(s75.paybackMonths).short} | ${fmtPct(s75.roi12)}`,
+          '',
+          'Directional advisory estimate — Covebridge Systems LLC'
+        ].filter((l) => l !== null);
+
+        return lines.join('\n');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 2600);
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fall through to textarea fallback
+          }
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      el.copySummaryBtn.addEventListener('click', async () => {
+        const summary = buildPlainTextSummary();
+        const ok = await copyText(summary);
+        showToast(ok ? 'Executive summary copied to clipboard' : 'Copy unavailable — try Print / PDF');
+      });
+
+      el.printPdfBtn.addEventListener('click', () => {
+        renderPrintSummary();
+        window.print();
+      });
+
+      // Theme Toggle (Light default for client-facing calls)
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        el.themeToggle.setAttribute('aria-pressed', String(isDark));
+        el.themeIcon.innerHTML = isDark ? '&#9728;' : '&#9790;';
+        el.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        try {
+          localStorage.setItem('covebridge_roi_theme', theme);
+        } catch (_) {}
+      }
+
+      el.themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Init
+      (function init() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        el.preparedDate.value = `${yyyy}-${mm}-${dd}`;
+
+        let savedTheme = 'light';
+        try {
+          const stored = localStorage.getItem('covebridge_roi_theme');
+          if (stored === 'dark' || stored === 'light') savedTheme = stored;
+        } catch (_) {}
+        applyTheme(savedTheme);
+
+        syncInputsFromState();
+        render();
+      })();
+    })();
+  </script>
+</body>
+</html>
